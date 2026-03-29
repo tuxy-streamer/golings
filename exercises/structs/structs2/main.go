@@ -6,14 +6,17 @@ package main
 
 import "fmt"
 
+type ContactDetails string
+
 type Person struct {
 	// don't just create the phone field here. embed a new struct
-	name string
-	age int
+	name  string
+	age   int
+	phone ContactDetails
 }
 
 func main() {
 	// contactDetails := ContactDetails{}
-	person := Person{name: "John", age: 32}
+	person := Person{name: "John", age: 32, phone: "Test"}
 	fmt.Printf("%s is %d years old and his phone is %s\n", person.name, person.age, person.phone)
 }

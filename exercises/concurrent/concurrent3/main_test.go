@@ -31,8 +31,10 @@ func sendAndReceive(buf *bytes.Buffer, messages chan string) {
 		close(messages)
 	}()
 
-	greeting := <-messages
-	fmt.Fprint(buf, greeting)
+	for range messages {
+		greeting := <-messages
+		fmt.Fprint(buf, greeting)
+	}
 
 	// Here we just receive the first message
 	// Consider using a for-range loop to iterate over the messages

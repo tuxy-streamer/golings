@@ -7,5 +7,6 @@ package main
 import "fmt"
 
 func main() {
+	who := "tuxy"
 	fmt.Printf("Hello, %s\n", who) // '%s' is used to format strings
 }
